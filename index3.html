@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинематограф 21 века - Главная</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        .header-top {
+            background-color: #66b3ff;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .header-bottom {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .menu a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 15px;
+        }
+
+        .menu a.active {
+            background-color: #337ab7;
+            color: #ffffff;
+            border-radius: 0 15px 0 15px;
+        }
+
+        /* Первый ряд блоков */
+        .row-one {
+            display: flex;
+            margin: 20px;
+            gap: 20px;
+        }
+
+        .block-brown {
+            width: 40%;
+            height: 200px;
+            background-color: #bfa89e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .block-brown img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .block-blue {
+            width: 60%;
+            height: 200px;
+            background-color: #cceeff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .block-blue img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Второй ряд блоков */
+        .row-two {
+            display: flex;
+            margin: 20px;
+            gap: 20px;
+        }
+
+        .block-turquoise {
+            width: 60%;
+            height: 200px;
+            background-color: #80d9d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .block-turquoise img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .block-peach {
+            width: 40%;
+            height: 200px;
+            background-color: #ffe0b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .block-peach img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Контейнер для блоков вокруг серого блока */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            grid-template-areas:
+                "top1 . top2 . top3"
+                ". gray gray gray ."
+                "bottom1 . bottom2 . bottom3";
+            gap: 20px;
+            margin: 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Три блока сверху */
+        .top-block {
+            border: 1px solid #cccccc;
+            padding: 15px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-block:nth-child(1) {
+            grid-area: top1;
+        }
+
+        .top-block:nth-child(2) {
+            grid-area: top2;
+        }
+
+        .top-block:nth-child(3) {
+            grid-area: top3;
+        }
+
+        /* Большой серый блок */
+        .large-gray-block {
+            grid-area: gray;
+            background-color: #cccccc;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        /* Три блока снизу */
+        .bottom-block {
+            border: 1px solid #cccccc;
+            padding: 15px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-grid > .bottom-block:nth-child(5) {
+            grid-area: bottom1;
+        }
+
+        .content-grid > .bottom-block:nth-child(6) {
+            grid-area: bottom2;
+        }
+
+        .content-grid > .bottom-block:nth-child(7) {
+            grid-area: bottom3;
+        }
+
+        /* Общие стили для маленьких блоков */
+        .top-block img,
+        .bottom-block img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .top-block:nth-child(1) img,
+        .bottom-block:nth-child(5) img {
+            background-color: #ffe0b3;
+        }
+
+        .top-block:nth-child(2) img,
+        .bottom-block:nth-child(6) img {
+            background-color: #ffccdd;
+        }
+
+        .top-block:nth-child(3) img,
+        .bottom-block:nth-child(7) img {
+            background-color: #80d9d9;
+        }
+
+        .top-block h3,
+        .bottom-block h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .top-block p,
+        .bottom-block p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .white-area {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .white-area img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .large-gray-block h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .large-gray-block p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .btn-more {
+            background-color: #337ab7;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Футтер */
+        footer {
+            background-color: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Адаптивная верстка */
+        @media (max-width: 768px) {
+            .header-bottom {
+                justify-content: center;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                width: 100%;
+                gap: 5px;
+                justify-content: center;
+            }
+
+            .menu a {
+                flex: 1 1 calc(50% - 5px);
+                text-align: center;
+                min-width: calc(50% - 5px);
+            }
+
+            .row-one,
+            .row-two {
+                flex-direction: column;
+                margin: 10px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                grid-template-areas:
+                    "top1"
+                    "top2"
+                    "top3"
+                    "gray"
+                    "bottom1"
+                    "bottom2"
+                    "bottom3";
+                margin: 10px;
+            }
+
+            .top-block,
+            .bottom-block,
+            .large-gray-block {
+                grid-area: auto !important;
+            }
+
+            .block-brown,
+            .block-blue,
+            .block-turquoise,
+            .block-peach {
+                width: 100%;
+            }
+
+            .white-area img {
+                max-width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="logo">Кинематограф 21 века</div>
+        </div>
+        <div class="header-bottom">
+            <nav class="menu">
+                <a href="index2.html" class="active">Главная</a>
+                <a href="films.html">Список фильмов</a>
+                <a href="movie.html">О фильме</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Первый ряд блоков -->
+    <div class="row-one">
+        <div class="block-brown">
+            <img src="images/dune_part_two.jpg" alt="Дюна: Часть вторая">
+        </div>
+        <div class="block-blue">
+            <img src="images/oppenheimer.jpg" alt="Оппенгеймер">
+        </div>
+    </div>
+
+    <!-- Второй ряд блоков -->
+    <div class="row-two">
+        <div class="block-turquoise">
+            <img src="images/barbie.jpg" alt="Барби">
+        </div>
+        <div class="block-peach">
+            <img src="images/avatar_the_way_of_water.jpg" alt="Аватар: Путь воды">
+        </div>
+    </div>
+
+    <!-- Контейнер с grid для блоков вокруг серого -->
+    <div class="content-grid">
+        <!-- Три блока сверху -->
+        <div class="top-block">
+            <img src="images/joker_folie_a_deux.jpg" alt="Джокер">
+            <h3>Джокер: Безумие на двоих</h3>
+            <p>Продолжение истории одного из самых знаковых антигероев 
+               комиксов. Фильм исследует глубины безумия.</p>
+        </div>
+        <div class="top-block">
+            <img src="images/dune_part_two_still.jpg" alt="Дюна кадр">
+            <h3>Дюна: Часть вторая</h3>
+            <p>Эпическая научно-фантастическая сага о борьбе за Аракис 
+               продолжается с новыми поворотами сюжета.</p>
+        </div>
+        <div class="top-block">
+            <img src="images/oppenheimer_still.jpg" alt="Оппенгеймер кадр">
+            <h3>Оппенгеймер</h3>
+            <p>Биографическая драма о создателе атомной бомбы и моральном 
+               выборе учёного.</p>
+        </div>
+
+        <!-- Большой серый блок в центре -->
+        <div class="large-gray-block">
+            <div class="white-area">
+                <img src="images/barbie_still.jpg" alt="Барби кадр">
+            </div>
+            <h3>Барби (2023)</h3>
+            <p>Ироничная и яркая комедия Греты Гервиг о самоопределении и 
+               принятии себя, сочетающая сатиру на поп‑культуру с тёплой 
+               человеческой историей. Фильм стал культурным феноменом и собрал 
+               впечатляющую кассу. Великолепная игра актёров, острый юмор и 
+               актуальная повестка делают этот фильм одним из самых обсуждаемых 
+               кинопроизведений года.</p>
+            <a href="movie.html" class="btn-more">Подробнее»</a>
+        </div>
+
+        <!-- Три блока снизу -->
+        <div class="bottom-block">
+            <img src="images/avatar_the_way_of_water.jpg" alt="Аватар">
+            <h3>Аватар: Путь воды</h3>
+            <p>Продолжение истории о планете Пандора и её обитателях с 
+               потрясающими визуальными эффектами.</p>
+        </div>
+        <div class="bottom-block">
+            <img src="images/joker_folie_a_deux.jpg" alt="Джокер">
+            <h3>Джокер: Безумие на двоих</h3>
+            <p>Продолжение истории одного из самых знаковых антигероев 
+               комиксов.</p>
+        </div>
+        <div class="bottom-block">
+            <img src="images/dune_part_two.jpg" alt="Дюна">
+            <h3>Дюна: Часть вторая</h3>
+            <p>Эпическая научно-фантастическая сага о борьбе за Аракис с 
+               масштабными батальными сценами.</p>
+        </div>
+    </div>
+
+    <!-- Футтер -->
+    <footer>
+        <p>2025 | Группа: Б9123-09.03.04(3) | Разработчик: Коряковцев М. В.</p>
+    </footer>
+
+</body>
+</html>
